@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a91525">
+<title>RTP — Painel demonstrativo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#160609;color:#fff;font-family:Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:22px 16px 40px}
+.hero{background:linear-gradient(130deg,#8d0d1c,#e3263b);border-radius:18px;padding:28px 18px;text-align:center;box-shadow:0 12px 35px #0007}
+.kicker{font-size:11px;letter-spacing:3px;font-weight:bold;opacity:.85}
+h1{font-size:48px;letter-spacing:7px;margin:12px 0 2px}
+.subtitle{font-weight:bold;letter-spacing:1px}
+.demo{display:inline-block;margin-top:16px;padding:8px 13px;border-radius:30px;background:#490b14;font-size:12px;font-weight:bold}
+.notice{margin:18px 0;padding:13px 15px;background:#321018;border:1px solid #85303c;border-radius:12px;color:#ffd9de;font-size:13px;line-height:1.5}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0 12px}
+.top h2{font-size:15px;letter-spacing:1px;margin:0}.clock{font-size:12px;color:#f2aab3}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#2a1016;border:1px solid #63212d;border-radius:13px;padding:15px}
+.name{font-size:11px;color:#f0b8c0;font-weight:bold;letter-spacing:.7px}
+.pct{font-size:28px;font-weight:800;margin:8px 0;font-variant-numeric:tabular-nums}
+.change{font-size:11px;font-weight:bold}.up{color:#6de5a6}.down{color:#ff828d}
+.history{margin-top:18px;padding:15px;background:#210c11;border:1px solid #54202a;border-radius:13px}
+.history h3{font-size:13px;margin:0 0 10px}.history div{font-size:12px;color:#efb7bf;padding:5px 0;border-bottom:1px solid #ffffff12}
+button{margin-top:16px;background:#c91e32;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:14px}
+footer{text-align:center;color:#c78c95;font-size:11px;margin-top:22px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="kicker">PAINEL DE DEMONSTRAÇÃO</div>
+<h1>RTP</h1><div class="subtitle">PORCENTAGENS</div>
+<div class="demo">● SIMULAÇÃO — DADOS FICTÍCIOS</div>
+</section>
+<div class="notice"><b>Aviso:</b> os números abaixo são gerados aleatoriamente apenas para demonstrar a interface. Não são taxas reais, previsões, probabilidades de ganho ou garantia de pagamento.</div>
+<div class="top"><h2>INDICADORES DEMONSTRATIVOS</h2><span class="clock" id="clock">Iniciando…</span></div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<section class="history"><h3>ÚLTIMAS ATUALIZAÇÕES (SIMULADAS)</h3><div id="history">Aguardando atualização…</div></section>
+<button id="refresh">Atualizar agora ↻</button>
+<footer>RTP • Protótipo visual independente • Sem jogos, apostas ou pagamentos</footer>
+</main>
+<script>
+const labels=['PAINEL 01','PAINEL 02','PAINEL 03','PAINEL 04','PAINEL 05','PAINEL 06','PAINEL 07','PAINEL 08','PAINEL 09','PAINEL 10','PAINEL 11','PAINEL 12'];
+let values=labels.map(()=>70+Math.random()*60);
+const grid=document.getElementById('grid'),clock=document.getElementById('clock'),history=document.getElementById('history');
+function render(){
+ grid.innerHTML=labels.map((name,i)=>`<article class="tile"><div class="name">${name}</div><div class="pct">${values[i].toFixed(1)}%</div><div class="change ${values[i]>=100?'up':'down'}">${values[i]>=100?'▲':'▼'} VALOR FICTÍCIO</div></article>`).join('');
+ clock.textContent='Atualizado: '+new Date().toLocaleTimeString('pt-BR');
+}
+function update(){
+ const i=Math.floor(Math.random()*values.length),old=values[i];
+ values[i]=Math.max(50,Math.min(150,old+(Math.random()*12-6)));
+ render();
+ history.textContent=new Date().toLocaleTimeString('pt-BR')+' — '+labels[i]+' alterado de '+old.toFixed(1)+'% para '+values[i].toFixed(1)+'% (simulação).';
+}
+document.getElementById('refresh').addEventListener('click',update);
+render();setInterval(update,3000);
+</script>
+</body></html>
